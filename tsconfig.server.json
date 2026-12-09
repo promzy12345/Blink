@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -14,5 +15,10 @@
     "noUnusedLocals": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["server", "shared"]
+  "include": ["server", "shared"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "server/store.ts"
+  ]
 }
