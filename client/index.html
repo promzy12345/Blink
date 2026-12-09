@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="description" content="Messages that vanish after they're read." />
+    <meta name="theme-color" content="#008069" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f2c34" media="(prefers-color-scheme: dark)" />
+    <title>Blink</title>
+    <!-- pwa:start -->
+    <!-- Sets the manifest, icons and title (normal or disguised) before anything paints. -->
+    <script src="/boot.js" vite-ignore></script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- pwa:end -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
