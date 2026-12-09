@@ -1,0 +1,33 @@
+# Render Blueprint: Dashboard → New → Blueprint → pick this repository.
+# Secrets are NOT in this file. Render asks you for MONGO_URI when it creates the service, and generates
+# DATA_ENCRYPTION_KEY for you the first time.
+services:
+  - type: web
+    name: blink
+    runtime: node
+    plan: free
+    # --include=dev: the build needs Vite and TypeScript, which are development dependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Your MongoDB Atlas connection string. Paste it in Render's dashboard, never into this file.
+      - key: MONGO_URI
+        sync: false
+      # Encrypts stored messages. Generated once; copy it somewhere safe (Render → Environment) because losing it
+      # makes stored messages unreadable and ends everyone's private codes.
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: MONGO_DB_NAME
+        value: blink
+      # Render's proxy terminates HTTPS: trust it so HTTPS is enforced and rate limits see real client addresses.
+      - key: TRUST_PROXY
+        value: "1"
+      # Only if the web app is served from a different domain than this service (comma-separated).
+      - key: CORS_ORIGINS
+        sync: false
